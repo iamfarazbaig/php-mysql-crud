@@ -33,7 +33,11 @@ if ($student_list->num_rows > 0) {
                 <td><?php echo htmlspecialchars((string)$row["contact"], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></td>
                 <td><?php echo htmlspecialchars((string)$row["gender"], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></td>
                 <td class="text-right">
-                    <a  href="<?php echo 'delete-student-info.php?id=' . rawurlencode((string)$row["student_id"]) ?>" class="button button-red">Delete</a>  
+                    <form method="post" action="delete-student-info.php" style="display:inline">
+                        <?php echo student_csrf_field(); ?>
+                        <input type="hidden" name="id" value="<?php echo htmlspecialchars((string)$row['student_id'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>">
+                        <button type="submit" class="button button-red">Delete</button>
+                    </form>  
                     <a  href="<?php echo 'update-student-info.php?id=' . rawurlencode((string)$row["student_id"]) ?>" class="button button-blue">Edit</a>  
                     <a href="<?php echo 'read-student-info.php?id=' . rawurlencode((string)$row["student_id"]) ?>" class="button button-green">View</a>
                 </td>

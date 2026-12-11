@@ -3,7 +3,7 @@ class Student
 {
     private $conn;
     function __construct() {
-    session_start();
+    if (session_status() !== PHP_SESSION_ACTIVE) { session_start(); }
     $servername = "localhost";
     $dbname = "crud";
     $username = "root";
