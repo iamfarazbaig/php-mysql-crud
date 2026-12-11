@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/student-security.php';
+require_once __DIR__ . '/class/student.php';
+$student_obj = new Student();
+?>
 <!DOCTYPE html>
 <html lang="en" >
     <head>
@@ -9,10 +14,7 @@
 
     </head>
     <body >
-        <?php
-        include './class/student.php';
-        $student_obj = new Student();
-        ?>  
+  
 
         <nav class="navbar navbar-inverse navbar-fixed-top">
             <div class="container-fluid">

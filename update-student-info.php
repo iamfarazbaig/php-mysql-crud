@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/student-security.php';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { require_student_csrf(); }
 include 'header.php';
 if (isset($_GET['id'])) {
     $student_info = $student_obj->view_student_by_student_id($_GET['id']);
@@ -22,6 +24,7 @@ if (isset($_GET['id'])) {
 
         <hr/>
         <form method="post" action="">
+            <?php echo student_csrf_field(); ?>
             <input type="hidden" name="id" value="<?php if (isset($student_info['student_id'])) {
             echo htmlspecialchars((string)$student_info['student_id'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         } ?>" id=""  >

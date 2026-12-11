@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/student-security.php';
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') { require_student_csrf(); }
 include 'header.php';
 if (isset($_POST['create_student'])) {
     $student_obj->create_student_info($_POST);
@@ -10,6 +12,7 @@ if (isset($_POST['create_student'])) {
         <h3>Create Student Info</h3>
         <hr/>
         <form method="post" action="">
+            <?php echo student_csrf_field(); ?>
             <div class="form-group">
                 <label for="student_name">Name:</label>
                 <input type="text" name="student_name" id="student_name" class="form-control" required maxlength="50">
