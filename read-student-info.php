@@ -32,27 +32,27 @@
  
       
     <label >Name:</label>
-   <?php  if(isset($student_info['student_name'])){echo $student_info['student_name']; }?>
+   <?php  if(isset($student_info['student_name'])){echo htmlspecialchars((string)$student_info['student_name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }?>
 
 <br/>
     <label>Email address:</label>
-  <?php  if(isset($student_info['email_address'])){echo $student_info['email_address'];} ?>
+  <?php  if(isset($student_info['email_address'])){echo htmlspecialchars((string)$student_info['email_address'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');} ?>
     
     <br/>
     <label >Contact:</label>
-      <?php  if(isset($student_info['contact'])){echo $student_info['contact'];} ?>
+      <?php  if(isset($student_info['contact'])){echo htmlspecialchars((string)$student_info['contact'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');} ?>
     <br/>
 
   <label >Gender:</label>
-   <?php  if(isset($student_info['gender'])){echo $student_info['gender'];} ?>
+   <?php  if(isset($student_info['gender'])){echo htmlspecialchars((string)$student_info['gender'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');} ?>
   <br/>
     <label >Country:</label>
-      <?php  if(isset($student_info['country'])){echo $student_info['country'];} ?>
+      <?php  if(isset($student_info['country'])){echo htmlspecialchars((string)$student_info['country'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');} ?>
     <br/>
 
           
 
-    <a href="<?php echo 'update-student-info.php?id='.$student_info["student_id"] ?>" class="button button-blue">Edit</a>
+    <a href="<?php echo 'update-student-info.php?id='.rawurlencode((string)$student_info["student_id"]) ?>" class="button button-blue">Edit</a>
 
    
   
